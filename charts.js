@@ -285,13 +285,17 @@
           <div style="margin-top:4px;font-size:0.72rem;color:#E6C775;">クリックで全等級の詳細を開く →</div>
         `;
         const rect = wrap.getBoundingClientRect();
+        const tipW = Math.min(tooltip.offsetWidth || 220, rect.width - 12);
+        const tipH = tooltip.offsetHeight || 110;
         const xPct = cx / W;
         const yPct = cy / H;
         let left = xPct * rect.width + 14;
         let top = yPct * rect.height - 20;
-        if (left + 230 > rect.width) left = Math.max(8, xPct * rect.width - 236);
-        if (top < 6) top = 6;
-        if (top + 110 > rect.height) top = Math.max(6, rect.height - 118);
+        if (left + tipW > rect.width - 6) {
+          left = xPct * rect.width - tipW - 14;
+        }
+        left = Math.max(6, Math.min(left, Math.max(6, rect.width - tipW - 6)));
+        top = Math.max(6, Math.min(top, Math.max(6, rect.height - tipH - 6)));
         tooltip.style.left = `${left}px`;
         tooltip.style.top = `${top}px`;
         tooltip.classList.add("is-visible");
@@ -317,6 +321,14 @@
 
       pointsGroup.appendChild(g);
     });
+
+    if (tooltip) {
+      window.addEventListener(
+        "resize",
+        () => tooltip.classList.remove("is-visible"),
+        { passive: true }
+      );
+    }
 
     const existing = wrap.querySelector("svg");
     if (existing) existing.remove();

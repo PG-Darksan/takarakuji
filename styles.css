@@ -1170,8 +1170,8 @@ select {
   box-shadow: var(--shadow-md);
   font-size: 0.79rem;
   line-height: 1.55;
-  min-width: 195px;
-  max-width: 260px;
+  min-width: 185px;
+  max-width: min(250px, calc(100% - 12px));
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 140ms ease, transform 140ms ease;
