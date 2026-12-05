@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宝くじ完全図鑑（2026年最新）— 全種類の仕組み・当選確率・賞金・期待値ガイド</title>
+  <meta
+    name="description"
+    content="日本の宝くじ（年末・サマー・ドリーム・ハロウィン・バレンタインジャンボ、サマージャンボプレミアム、ロト7/6、ミニロト、ビンゴ5、ナンバーズ4/3、スクラッチ、クイックワン、スポーツくじBIG等）全21種の説明・全等級の当選確率・賞金・期待値・税金・体験シミュレーターを網羅したWeb図鑑。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="宝くじ完全図鑑（2026年最新）— 全種類の仕組み・当選確率・賞金ガイド" />
+  <meta
+    property="og:description"
+    content="ジャンボ宝くじ・ロト7(最高12億円)・ロト6・ミニロト・ビンゴ5・ナンバーズ・スクラッチ・クイックワン・BIGの全等級確率と賞金を比較・体験できる総合リファレンス。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/takarakuji/" />
+  <meta property="og:image" content="https://pg-darksan.github.io/takarakuji/assets/hero-takarakuji.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://pg-darksan.github.io/takarakuji/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <!-- ======================================================================
+       STICKY HEADER NAVIGATION
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="宝くじ完全図鑑 トップへ">
+        <span class="brand-seal" aria-hidden="true">宝</span>
+        <span class="brand-text">
+          <span class="brand-title">宝くじ完全図鑑</span>
+          <span class="brand-sub">TAKARAKUJI ALMANAC 2026</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#catalog">種類図鑑</a>
+        <a class="nav-link" href="#compare">一覧比較</a>
+        <a class="nav-link" href="#visuals">確率×賞金マップ</a>
+        <a class="nav-link" href="#simulator">確率シミュレーター</a>
+        <a class="nav-link" href="#guide">税金・仕組み</a>
+      </nav>
+
+      <div class="header-right">
+        <a
+          class="header-counter-badge"
+          href="#visitor-counter"
+          title="サイト全体の累計来客数"
+          aria-label="累計来客数へ移動"
+        >
+          <span class="vc-dot" id="header-vc-dot" aria-hidden="true"></span>
+          <span class="hide-xs">来客数</span>
+          <span class="header-counter-value tabular" id="header-visitor-count">—</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="モバイルナビゲーション">
+    <a href="#catalog">種類図鑑（全21種）</a>
+    <a href="#compare">全種類一覧比較表</a>
+    <a href="#visuals">確率×賞金マップ ＆ 収益金内訳</a>
+    <a href="#simulator">確率シミュレーター ＆ 相性診断</a>
+    <a href="#guide">税金・受取方法・FAQ</a>
+    <a href="#visitor-counter">来客数カウンター</a>
+  </nav>
+
+  <main>
+    <!-- ====================================================================
+         EDITORIAL HERO
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">2026 EDITION · JAPANESE LOTTERY REFERENCE</p>
+          <h1 class="hero-title">日本の宝くじ、全種類の仕組み・当選確率・賞金を一望する。</h1>
+          <p class="hero-lead">
+            年末ジャンボや2026年新登場のサマージャンボプレミアム（最高12億円）、最高12億円へ改定されたロト7、毎週挑めるロト6・ミニロト・ビンゴ5・ナンバーズ、即結果のスクラッチ＆クイックワン、さらに比較用のスポーツくじBIGまで。全21種の公式確率と賞金構造を明快に整理しました。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-cta-catalog" href="#catalog">全21種を図鑑で調べる</a>
+            <a class="btn btn-secondary" id="hero-cta-sim" href="#simulator">確率シミュレーターで体感する</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <span class="hero-metric-label">国内最高当せん金額（2026）</span>
+              <span class="hero-metric-value tabular">12<small>億円</small></span>
+              <span class="hero-metric-sub">ロト7 CO時 / サマープレミアム / MEGA BIG</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-label">自治宝くじ 払戻率実績</span>
+              <span class="hero-metric-value tabular">46.5<small>%</small></span>
+              <span class="hero-metric-sub">令和6年度 販売実績7,598億円ベース</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-label">当せん金にかかる所得税</span>
+              <span class="hero-metric-value tabular">0<small>% 非課税</small></span>
+              <span class="hero-metric-sub">当せん金付証票法 第13条（贈与税は別）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-frame" style="margin:0;">
+            <img
+              src="./assets/hero-takarakuji.jpg"
+              alt="和モダンな宝くじの抽せん球・金箔入りのくじ券モチーフ・真鍮コンパスを配した図鑑ビジュアル"
+              width="1200"
+              height="900"
+              fetchpriority="high"
+            />
+            <figcaption class="hero-caption">
+              <span><strong>2026年最新データ準拠</strong>（全等級の理論確率・賞金収録）</span>
+              <span class="mono">21 TYPES</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: LOTTERY CATALOG (21 TYPES)
+         ==================================================================== -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <span class="section-kicker">01 · ENCYCLOPEDIA</span>
+            <h2 class="section-title">宝くじの種類図鑑（全21種）</h2>
+            <p class="section-desc">
+              各カードをクリックすると、等級ごとの正確な当せん金額・当せん条件・分数確率・確率のスケール感のたとえまで詳しく確認できます。
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="category-tabs" id="category-tabs" role="group" aria-label="カテゴリ絞り込み"></div>
+
+          <div class="catalog-toolbar">
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <label for="catalog-search" class="sr-only">宝くじをキーワード検索</label>
+              <input
+                type="search"
+                id="catalog-search"
+                class="search-input"
+                placeholder="名前・賞金・特徴で検索（例：12億、スクラッチ、毎日）"
+              />
+            </div>
+
+            <div class="toolbar-right">
+              <div class="sort-group">
+                <label for="catalog-sort">並び替え</label>
+                <select id="catalog-sort" class="sort-select">
+                  <option value="featured">カテゴリ標準順</option>
+                  <option value="maxPrizeDesc">最高賞金が高い順</option>
+                  <option value="probAsc">1等が当たりやすい順</option>
+                  <option value="priceAsc">1枚(1口)価格が安い順</option>
+                </select>
+              </div>
+              <div class="result-count" id="catalog-result-count"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lottery-grid" id="lottery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: SORTABLE MASTER COMPARISON TABLE
+         ==================================================================== -->
+    <section class="section section-band" id="compare">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <span class="section-kicker">02 · SIDE-BY-SIDE COMPARISON</span>
+            <h2 class="section-title">全種類スペック早見比較表</h2>
+            <p class="section-desc">
+              見出し列をクリックして、最高賞金・1等当選確率・単価・理論還元率で自在にソートできます。宝くじ名を押すと詳細モーダルが開きます。
+            </p>
+          </div>
+        </div>
+
+        <div class="table-controls">
+          <div class="toggle-checks">
+            <label class="check-label">
+              <input type="checkbox" id="toggle-table-sports" checked />
+              <span>スポーツくじ（BIG / MEGA BIG等）を含める</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="toggle-table-archive" checked />
+              <span>販売終了アーカイブ（着せかえクーちゃん）を含める</span>
+            </label>
+          </div>
+          <span style="font-size:0.78rem;color:var(--ink-muted);">※数字選択式・スポーツくじの賞金は理論値／上限額</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="compare-table" id="compare-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort-key="name">宝くじ名 <span class="sort-indicator">⇅</span></th>
+                <th>カテゴリ</th>
+                <th class="sortable" data-sort-key="price">価格 <span class="sort-indicator">⇅</span></th>
+                <th class="sortable is-sorted" data-sort-key="maxPrize">最高当せん金額 <span class="sort-indicator">▼</span></th>
+                <th class="sortable" data-sort-key="firstProbDenom">1等当せん確率 <span class="sort-indicator">⇅</span></th>
+                <th class="sortable" data-sort-key="expectedValue">理論還元率 <span class="sort-indicator">⇅</span></th>
+                <th>CO制度</th>
+                <th>発売・抽せん頻度</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: VISUAL ANALYTICS (LOG SCATTER + REVENUE BREAKDOWN)
+         ==================================================================== -->
+    <section class="section" id="visuals">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <span class="section-kicker">03 · PROBABILITY &amp; ECONOMICS</span>
+            <h2 class="section-title">確率×賞金マップと収益金のしくみ</h2>
+            <p class="section-desc">
+              すべての宝くじを「1等の当たりやすさ」と「最高賞金額」の2軸（対数スケール）にプロットし、さらに購入代金が何に使われているかを公式実績データで可視化しました。
+            </p>
+          </div>
+        </div>
+
+        <div class="visuals-grid">
+          <article class="visual-panel">
+            <h3 class="panel-title">1等当せん確率 × 最高当せん金額（対数マップ）</h3>
+            <p class="panel-sub">
+              左へ行くほど当たりやすく、上へ行くほど高額賞金です。各ドットにカーソルを合わせる（またはタップする）と詳細が表示され、クリックで全等級データを開けます。
+            </p>
+            <div class="scatter-legend" aria-label="散布図の凡例">
+              <span class="legend-item"><span class="legend-dot" style="background:#C63527;"></span>ジャンボ・普通くじ</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#1F4E79;"></span>数字選択式</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#1E6F5C;"></span>即時抽せん</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#9E621C;"></span>スポーツくじ（比較）</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#5E6775;"></span>販売終了</span>
+            </div>
+            <div class="scatter-wrap" id="scatter-wrap">
+              <div class="scatter-tooltip" id="scatter-tooltip" role="status" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <article class="visual-panel">
+            <h3 class="panel-title">宝くじ売上の配分内訳（令和6年度・公式）</h3>
+            <p class="panel-sub">
+              販売実績額 <strong>7,598億円</strong> の使い道。約46.5%が当せん金として戻され、約36.2%が全国の都道府県・20指定都市の公共事業（防災・少子高齢化対策・公園整備等）に充てられます。
+            </p>
+            <div class="stacked-bar" id="revenue-stacked-bar" aria-label="令和6年度 宝くじ売上内訳バー"></div>
+            <ul class="revenue-list" id="revenue-list"></ul>
+
+            <div class="payout-compare">
+              <h4>他の公営競技・くじとの払戻率比較</h4>
+              <div id="payout-compare-bars"></div>
+            </div>
+
+            <p class="panel-footnote">
+              ※出典：宝くじ公式サイト「収益金の使い道（令和6年度）」、スポーツくじ公式規定。自治宝くじ・スポーツくじは払戻率が低い代わりに当せん金が非課税です。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSORED BANNER #1 (HisatorNotebook PR)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <div class="sponsor-logo-box">
+            <img
+              src="./assets/hisator-logo.png"
+              alt="HisatorNotebook アプリアイコン"
+              width="56"
+              height="56"
+              decoding="async"
+            />
+          </div>
+
+          <div class="sponsor-body">
+            <div class="sponsor-pr-row">
+              <span class="sponsor-pr-badge">PR · 広告</span>
+              <span class="sponsor-tagline">ALL-IN-ONE AI WORKSPACE FOR WINDOWS &amp; ANDROID</span>
+            </div>
+            <h2 class="sponsor-title">マップも、ノートも、動画も、AIも 1 つに — HisatorNotebook</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・ノート・PDF直接ペン書き込み・Office / Markdown 編集・広告なしの集中動画プレイヤー・3大AI（ChatGPT / Gemini / Claude）＆3大 AI CLI 連携・317資格試験対策を1つのアプリに統合したオールインワン学習＆仕事ワークスペース。家計・購入データの整理から資格勉強・業務リサーチまで思考の速度で構造化できます。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ 全体図ミニマップ</li>
+              <li>PDF ペン書込 / Office / Markdown 編集</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>3大AI ＆ 317資格試験対策パネル</li>
+              <li>2分割・4画面分割（Quad Split View）</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         SECTION 4: INTERACTIVE PROBABILITY LAB (3 TABS)
+         ==================================================================== -->
+    <section class="section section-band" id="simulator">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <span class="section-kicker">04 · INTERACTIVE PROBABILITY LAB</span>
+            <h2 class="section-title">確率を体感する！宝くじ実験室</h2>
+            <p class="section-desc">
+              「1/1,000万や1/2,000万とは実際どれくらいの確率なのか？」を、公式確率に基づく模擬抽せん・累積確率計算・相性診断の3ツールで直感的に検証できます。
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-tabs" role="tablist" aria-label="宝くじ実験室タブ">
+            <button
+              type="button"
+              class="lab-tab is-active"
+              id="lab-tab-btn-sim"
+              data-lab-tab="sim"
+              role="tab"
+              aria-selected="true"
+              aria-controls="lab-panel-sim"
+            >
+              1. 購入・抽せんシミュレーター
+            </button>
+            <button
+              type="button"
+              class="lab-tab"
+              id="lab-tab-btn-calc"
+              data-lab-tab="calc"
+              role="tab"
+              aria-selected="false"
+              aria-controls="lab-panel-calc"
+            >
+              2. 累積当選確率 ＆ 予算計算機
+            </button>
+            <button
+              type="button"
+              class="lab-tab"
+              id="lab-tab-btn-quiz"
+              data-lab-tab="quiz"
+              role="tab"
+              aria-selected="false"
+              aria-controls="lab-panel-quiz"
+            >
+              3. あなたに合う宝くじ診断
+            </button>
+          </div>
+
+          <!-- TAB 1: Purchase & Draw Simulator -->
+          <div class="lab-panel is-active" id="lab-panel-sim" role="tabpanel" aria-labelledby="lab-tab-btn-sim">
+            <div class="sim-top-bar">
+              <div class="form-field">
+                <label for="sim-lottery-select">シミュレートする宝くじ</label>
+                <select id="sim-lottery-select" class="form-select"></select>
+              </div>
+              <div class="sim-draw-buttons">
+                <button type="button" class="btn btn-secondary btn-sm" id="sim-buy-1" data-sim-buy="1">1枚買う</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="sim-buy-10" data-sim-buy="10">10枚買う</button>
+                <button type="button" class="btn btn-primary btn-sm" id="sim-buy-100" data-sim-buy="100">100枚買う</button>
+                <button type="button" class="btn btn-ink btn-sm" id="sim-buy-1000" data-sim-buy="1000">1,000枚買う</button>
+                <button type="button" class="btn btn-ink btn-sm" id="sim-buy-10000" data-sim-buy="10000">10,000枚買う</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="sim-reset-btn">リセット</button>
+              </div>
+            </div>
+
+            <div class="sim-ledger">
+              <div class="ledger-box">
+                <span class="ledger-label">累計購入枚数</span>
+                <span class="ledger-value" id="sim-total-tickets">0枚</span>
+              </div>
+              <div class="ledger-box">
+                <span class="ledger-label">累計購入金額</span>
+                <span class="ledger-value" id="sim-total-spent">0円</span>
+              </div>
+              <div class="ledger-box">
+                <span class="ledger-label">累計当せん金額</span>
+                <span class="ledger-value" id="sim-total-won">0円</span>
+              </div>
+              <div class="ledger-box">
+                <span class="ledger-label">実測回収率</span>
+                <span class="ledger-value" id="sim-roi">0.0%</span>
+              </div>
+            </div>
+
+            <div class="sim-feedback" id="sim-feedback" aria-live="polite"></div>
+
+            <div class="modal-table-wrap">
+              <table class="sim-tiers-table">
+                <thead>
+                  <tr>
+                    <th>等級</th>
+                    <th>1本あたり賞金</th>
+                    <th>公式確率</th>
+                    <th>当せん本数</th>
+                    <th>獲得小計</th>
+                  </tr>
+                </thead>
+                <tbody id="sim-tiers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 2: Cumulative Probability Calculator -->
+          <div class="lab-panel" id="lab-panel-calc" role="tabpanel" aria-labelledby="lab-tab-btn-calc">
+            <div class="calc-grid">
+              <div class="calc-form">
+                <div class="form-field">
+                  <label for="calc-lottery-select">対象の宝くじ</label>
+                  <select id="calc-lottery-select" class="form-select"></select>
+                </div>
+
+                <div class="form-field">
+                  <label for="calc-per-draw">1回あたりの購入枚数（口数）</label>
+                  <div class="range-row">
+                    <input type="range" id="calc-per-draw" min="1" max="100" value="10" />
+                    <span class="range-readout" id="calc-per-draw-val">10枚(口)</span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="calc-years">買い続ける年数</label>
+                  <div class="range-row">
+                    <input type="range" id="calc-years" min="1" max="50" value="10" />
+                    <span class="range-readout" id="calc-years-val">10年間</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="calc-results">
+                <div class="calc-hero-prob">
+                  <span class="calc-hero-prob-label">期間中に1等が1回以上当たる累積確率</span>
+                  <span class="calc-hero-prob-val" id="calc-prob-out">—</span>
+                </div>
+                <div class="calc-sub-grid">
+                  <div class="calc-sub-item">
+                    <span>抽せんペース目安</span>
+                    <strong id="calc-draws-year">—</strong>
+                  </div>
+                  <div class="calc-sub-item">
+                    <span>累計購入枚数</span>
+                    <strong id="calc-total-tickets">—</strong>
+                  </div>
+                  <div class="calc-sub-item">
+                    <span>累計購入予算</span>
+                    <strong id="calc-total-cost">—</strong>
+                  </div>
+                  <div class="calc-sub-item">
+                    <span>累積50%到達に必要な年数</span>
+                    <strong id="calc-halfway">—</strong>
+                  </div>
+                </div>
+                <div class="calc-analogy" id="calc-analogy"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Recommender Quiz -->
+          <div class="lab-panel" id="lab-panel-quiz" role="tabpanel" aria-labelledby="lab-tab-btn-quiz">
+            <div class="quiz-grid">
+              <div class="quiz-card">
+                <span class="quiz-step">QUESTION 01</span>
+                <h3 class="quiz-q">賞金と確率、どちらを重視？</h3>
+                <div class="quiz-options">
+                  <button type="button" class="quiz-opt-btn is-selected" data-quiz-q="goal" data-quiz-v="high">
+                    一攫千金！5億〜12億円の夢を追いたい
+                  </button>
+                  <button type="button" class="quiz-opt-btn" data-quiz-q="goal" data-quiz-v="balance">
+                    バランス重視（数千万〜数億円）
+                  </button>
+                  <button type="button" class="quiz-opt-btn" data-quiz-q="goal" data-quiz-v="steady">
+                    当たりやすさ重視（数万〜数百万円を現実的に）
+                  </button>
+                </div>
+              </div>
+
+              <div class="quiz-card">
+                <span class="quiz-step">QUESTION 02</span>
+                <h3 class="quiz-q">番号や数字はどう決めたい？</h3>
+                <div class="quiz-options">
+                  <button type="button" class="quiz-opt-btn is-selected" data-quiz-q="pick" data-quiz-v="auto">
+                    完全運まかせ（券面や自動選択でOK）
+                  </button>
+                  <button type="button" class="quiz-opt-btn" data-quiz-q="pick" data-quiz-v="self">
+                    自分の好きな数字・予想で選びたい
+                  </button>
+                </div>
+              </div>
+
+              <div class="quiz-card">
+                <span class="quiz-step">QUESTION 03</span>
+                <h3 class="quiz-q">結果がわかるスピードは？</h3>
+                <div class="quiz-options">
+                  <button type="button" class="quiz-opt-btn is-selected" data-quiz-q="speed" data-quiz-v="wait">
+                    抽せん日までじっくりワクワク待ちたい
+                  </button>
+                  <button type="button" class="quiz-opt-btn" data-quiz-q="speed" data-quiz-v="instant">
+                    買ったその場で（または毎日すぐ）結果を知りたい
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-recs" id="quiz-recs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: KNOWLEDGE GUIDE, 2026 TOPICS & FAQ
+         ==================================================================== -->
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <span class="section-kicker">05 · RULES, TAX &amp; 2026 UPDATES</span>
+            <h2 class="section-title">知っておきたい税金・受取・最新トピック</h2>
+            <p class="section-desc">
+              高額当せん時の手続きから、贈与税の落とし穴、連番・バラの違い、そして2026年の宝くじ最新改定ポイントまで要点をまとめました。
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <span class="guide-num">GUIDE 01 · TAX</span>
+            <h3>当せん金は非課税。ただし「分配」は贈与税に注意</h3>
+            <p>
+              当せん金付証票法第13条により、宝くじ当せん金には<strong>所得税・住民税がかからず確定申告も不要</strong>です（スポーツくじも同様）。
+            </p>
+            <ul class="guide-list">
+              <li>当せん金を家族・友人に渡すと年間110万円超の部分に<strong>贈与税</strong>が発生します。</li>
+              <li>共同購入する場合は代表者1人で受け取らず、全員でみずほ銀行窓口へ行き持分ごとの「当せん証明書」を受け取りましょう。</li>
+              <li>当せん金を預金・投資運用して得た利息や運用益には通常の税金（20.315%）がかかります。</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <span class="guide-num">GUIDE 02 · CLAIM &amp; EXPIRY</span>
+            <h3>受取窓口の違いと「1年間の時効」</h3>
+            <p>
+              紙の宝くじ券は当せん金額によって受取窓口が異なります。支払開始日から<strong>1年間</strong>を過ぎると時効となり換金できません（令和7年度の時効当せん金は85億円）。
+            </p>
+            <ul class="guide-list">
+              <li><strong>5万円以下</strong>（マーク付売り場は10万円以下）：全国の宝くじ売り場で即時受取。</li>
+              <li><strong>5万円超（または10万円超）</strong>：みずほ銀行本支店窓口で手続き。</li>
+              <li><strong>100万円超</strong>は印鑑、<strong>200万円超</strong>は本人確認書類（運転免許証等）が必要で、確認に1週間前後かかります。</li>
+              <li><strong>公式サイトのネット購入</strong>なら登録口座へ自動振込され、時効の心配がありません。</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <span class="guide-num">GUIDE 03 · BUYING STYLES</span>
+            <h3>連番・バラ・特バラ・3連バラの違い</h3>
+            <p>
+              ジャンボ宝くじはどの買い方を選んでも<strong>1枚あたりの1等確率は完全に同じ</strong>です。予算と楽しみ方に応じて使い分けます。
+            </p>
+            <ul class="guide-list">
+              <li><strong>連番（10枚3,000円）</strong>：同組で連続10番。1等＋前後賞の同時当せんを狙える王道。</li>
+              <li><strong>バラ（10枚3,000円）</strong>：組・番号がバラバラ（下1ケタ0〜9網羅で最低300円確定）。1枚ずつ確認する楽しさ。</li>
+              <li><strong>3連バラ（30枚9,000円）</strong>：連続3枚×10組。バラの楽しみと前後賞同時狙いを両立。</li>
+              <li><strong>福連100 / 福バラ100（100枚3万円）</strong>：下2ケタ00〜99を全網羅し、6等3,000円＋7等300円×10＝計6,000円以上の当せんが確定。</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <span class="guide-num">GUIDE 04 · LEGAL DIFFERENCE</span>
+            <h3>自治宝くじとスポーツくじの法的違い</h3>
+            <p>
+              どちらも非課税の公的くじですが、根拠法・管轄省庁・年齢制限が明確に異なります。
+            </p>
+            <ul class="guide-list">
+              <li><strong>自治宝くじ（ジャンボ・ロト・スクラッチ等）</strong>：当せん金付証票法（総務省・都道府県/指定都市発売）。法律上の購入年齢制限なし。払戻率約46.5%。</li>
+              <li><strong>スポーツくじ（BIG・toto・WINNER・DUNK）</strong>：スポーツ振興投票法（文部科学省・JSC運営）。<strong>19歳未満の購入・譲受は法律で禁止</strong>。払戻率50%。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="topics-2026">
+          <h3>2026年の宝くじ最新トピック・制度変更まとめ</h3>
+          <ul class="topics-list">
+            <li><strong>ロト7 最高12億円へ改定：</strong>1等理論値が7億円、キャリーオーバー発生時の最高額が12億円へ引き上げられ、数字選択式で日本最高タイの規模に。</li>
+            <li><strong>サマージャンボプレミアム新登場：</strong>2026年夏に1枚500円で1等8億円・前後賞各2億円（計12億円）のジャンボ史上最高額くじが初発売。</li>
+            <li><strong>着せかえクーちゃん販売終了：</strong>宝くじ公式サイト限定の絵柄選択式くじは2026年4月13日をもって販売終了（過去の抽せん結果照会は継続）。</li>
+            <li><strong>「宝くじの日 お楽しみ抽せん」終了予定：</strong>毎年9月2日のはずれ券敗者復活抽せんは2026年度をもって終了することが公式発表されました。</li>
+          </ul>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       SITE FOOTER: COMPACT SPONSOR AD + VISITOR COUNTER + DISCLAIMER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <!-- Sponsor Banner #2 (Compact Footer PR) -->
+      <aside class="sponsor-compact" aria-label="スポンサー広告：HisatorNotebook">
+        <div class="sponsor-compact-left">
+          <img
+            class="sponsor-compact-logo"
+            src="./assets/hisator-logo.png"
+            width="46"
+            height="46"
+            alt="HisatorNotebook アプリアイコン"
+            decoding="async"
+          />
+          <div class="sponsor-compact-text">
+            <h3>
+              HisatorNotebook
+              <span class="sponsor-pr-badge">PR · 広告</span>
+            </h3>
+            <p>マインドマップ・ノート・PDF書込・広告なし動画・3大AI＆317資格対策を1つに統合した学習・仕事アプリ（Windows / Android）。</p>
+          </div>
+        </div>
+        <a
+          class="btn btn-secondary btn-sm"
+          id="ad-footer-cta"
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+        >
+          hisator-notebook.com を見る ↗
+        </a>
+      </aside>
+
+      <!-- Live Visitor Counter Panel -->
+      <section class="visitor-counter-panel" id="visitor-counter" aria-label="来客数カウンター">
+        <div class="vc-header">
+          <h2 class="vc-title">来客数カウンター</h2>
+          <div class="vc-status">
+            <span class="vc-dot" id="vc-status-dot" aria-hidden="true"></span>
+            <span id="vc-status-note">集計データを読み込み中…</span>
+          </div>
+        </div>
+        <div class="vc-grid">
+          <div class="vc-card">
+            <span class="vc-card-label">累計来客数（全訪問者）</span>
+            <span class="vc-card-value tabular" id="footer-visitor-count">—</span><span class="vc-card-unit">人</span>
+          </div>
+          <div class="vc-card">
+            <span class="vc-card-label">本日の来客数（日本時間）</span>
+            <span class="vc-card-value tabular" id="today-visitor-count">—</span><span class="vc-card-unit">人</span>
+          </div>
+          <div class="vc-card">
+            <span class="vc-card-label">あなたの訪問回数（このブラウザ）</span>
+            <span class="vc-card-value tabular" id="personal-visit-count">1</span><span class="vc-card-unit">回</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-bottom">
+        <div class="footer-disclaimer">
+          <strong>宝くじ完全図鑑（Takarakuji Almanac 2026）</strong> — 学習・比較研究目的の独立系リファレンスサイトです（宝くじ公式サイト・みずほ銀行・JSCとは無関係です）。掲載数値は2026年時点の公式発表・理論値に基づいており、開催回によって当せん金や本数は変動します。最新の発売要項・当せん番号は必ず各公式サイトでご確認のうえ、無理のない範囲でお楽しみください。
+        </div>
+        <div class="footer-links">
+          <a href="#top">トップへ戻る</a>
+          <a href="#catalog">種類図鑑</a>
+          <a href="#compare">一覧比較</a>
+          <a href="#simulator">確率実験室</a>
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       ACCESSIBLE LOTTERY DETAIL MODAL
+       ====================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="detail-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-lottery-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" id="detail-modal-content"></div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./charts.js"></script>
+  <script src="./simulator.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
