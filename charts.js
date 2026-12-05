@@ -1,6 +1,6 @@
 /* ==========================================================================
    宝くじ完全図鑑 — データ可視化モジュール
-   1) 確率 × 最高賞金 インタラクティブ対数散布図（SVG）
+   1) 確率 × 最高賞金 インタラクティブ対数散布図（SVG・無衝突エルボー引き出し線配置）
    2) 令和6年度 売上配分バー ＆ 公営競技 払戻率比較バー
    ========================================================================== */
 
@@ -15,28 +15,35 @@
     archive: "#5E6775"
   };
 
-  // ラベル重複を避けるための個別オフセット設定（dx, dy, anchor）
-  const LABEL_OFFSETS = {
-    "nenmatsu-jumbo": { dx: -8, dy: -12, anchor: "end", short: "年末ジャンボ" },
-    "summer-premium": { dx: -8, dy: -12, anchor: "end", short: "サマープレミアム" },
-    "loto7": { dx: 10, dy: 4, anchor: "start", short: "ロト7" },
-    "mega-big": { dx: -10, dy: 14, anchor: "end", short: "MEGA BIG" },
-    "summer-jumbo": { dx: -10, dy: 4, anchor: "end", short: "サマージャンボ" },
-    "loto6": { dx: -10, dy: -10, anchor: "end", short: "ロト6" },
-    "big": { dx: 10, dy: -8, anchor: "start", short: "BIG" },
-    "dream-jumbo": { dx: 10, dy: 14, anchor: "start", short: "ドリーム" },
-    "halloween-jumbo": { dx: 10, dy: 4, anchor: "start", short: "ハロウィン" },
-    "valentine-jumbo": { dx: -10, dy: 14, anchor: "end", short: "バレンタイン" },
-    "nenmatsu-mini": { dx: -10, dy: -10, anchor: "end", short: "年末ミニ" },
-    "quickone": { dx: 10, dy: 14, anchor: "start", short: "クイックワン" },
-    "miniloto": { dx: 10, dy: -8, anchor: "start", short: "ミニロト" },
-    "bingo5": { dx: -10, dy: 14, anchor: "end", short: "ビンゴ5" },
-    "scratch": { dx: 10, dy: 12, anchor: "start", short: "スクラッチ" },
-    "numbers4": { dx: -10, dy: -10, anchor: "end", short: "ナンバーズ4" },
-    "numbers3": { dx: 10, dy: -10, anchor: "start", short: "ナンバーズ3" },
-    "kisekae-qoochan": { dx: 10, dy: 12, anchor: "start", short: "クーちゃん(終)" },
-    "big-series": { dx: -10, dy: -10, anchor: "end", short: "BIG1000等" },
-    "tsujyo-block": { dx: 10, dy: -10, anchor: "start", short: "通常・ブロック" }
+  // 20点すべてのラベルを空き余白へ無衝突配置（絶対SVG座標 lx, ly 指定で厳密に整列）
+  const LABEL_LAYOUT = {
+    // 左側引き出し列（超高額クラス左半分）
+    "summer-premium": { lx: 468, ly: 66, anchor: "end", short: "サマープレミアム", leader: true },
+    "big": { lx: 468, ly: 86, anchor: "end", short: "BIG", leader: true },
+    "loto6": { lx: 468, ly: 106, anchor: "end", short: "ロト6", leader: true },
+    "tsujyo-block": { lx: 468, ly: 126, anchor: "end", short: "通常・ブロック", leader: true },
+
+    // 右側引き出し列（超高額クラス右半分：縦に綺麗に整列）
+    "mega-big": { lx: 632, ly: 68, anchor: "start", short: "MEGA BIG", leader: true },
+    "loto7": { lx: 632, ly: 87, anchor: "start", short: "ロト7", leader: true },
+    "nenmatsu-jumbo": { lx: 632, ly: 106, anchor: "start", short: "年末ジャンボ", leader: true },
+    "summer-jumbo": { lx: 632, ly: 125, anchor: "start", short: "サマージャンボ", leader: true },
+    "dream-jumbo": { lx: 632, ly: 144, anchor: "start", short: "ドリーム", leader: true },
+    "halloween-jumbo": { lx: 632, ly: 163, anchor: "start", short: "ハロウィン", leader: true },
+    "valentine-jumbo": { lx: 632, ly: 182, anchor: "start", short: "バレンタイン", leader: true },
+
+    // 中央帯
+    "big-series": { lx: 368, ly: 112, anchor: "end", short: "BIG1000等", leader: true },
+    "nenmatsu-mini": { lx: 452, ly: 152, anchor: "end", short: "年末ミニ", leader: true },
+    "quickone": { lx: 494, ly: 168, anchor: "start", short: "クイックワン", leader: true },
+    "miniloto": { lx: 368, ly: 164, anchor: "end", short: "ミニロト", leader: true },
+    "bingo5": { lx: 444, ly: 196, anchor: "start", short: "ビンゴ5", leader: true },
+    "scratch": { lx: 382, ly: 226, anchor: "start", short: "スクラッチ", leader: true },
+
+    // 左下（高確率・コツコツ帯）
+    "numbers4": { lx: 238, ly: 184, anchor: "end", short: "ナンバーズ4", leader: true },
+    "numbers3": { lx: 180, ly: 326, anchor: "start", short: "ナンバーズ3", leader: true },
+    "kisekae-qoochan": { lx: 156, ly: 400, anchor: "start", short: "クーちゃん(終)", leader: true }
   };
 
   function renderScatterPlot(lotteries, onSelectLottery) {
@@ -44,21 +51,21 @@
     const tooltip = document.getElementById("scatter-tooltip");
     if (!wrap) return;
 
-    // 散布図ではサマージャンボミニを年末ミニと重複回避のため間引きつつ全主要種を掲載
+    // 同一座標のサマージャンボミニは年末ミニと同位置のため代表1点に集約
     const items = lotteries.filter((d) => d.id !== "summer-mini");
 
-    const W = 680;
-    const H = 430;
-    const pad = { top: 26, right: 28, bottom: 56, left: 74 };
+    const W = 740;
+    const H = 480;
+    const pad = { top: 34, right: 118, bottom: 58, left: 96 };
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
 
-    // X: log10(firstProbDenom) from 2.4 (1/250) to 7.5 (1/31,600,000) -> 左ほど当たりやすい、右ほど難関
-    const xMin = 2.5;
-    const xMax = 7.55;
-    // Y: log10(maxPrize) from 3.8 (約6,300円) to 9.35 (約22億円)
-    const yMin = 3.8;
-    const yMax = 9.35;
+    // X: log10(firstProbDenom) from 2.55 (~1/355) to 7.45 (~1/28,200,000)
+    const xMin = 2.55;
+    const xMax = 7.45;
+    // Y: log10(maxPrize) from 3.7 (~5,000円) to 9.45 (~28億円)
+    const yMin = 3.7;
+    const yMax = 9.45;
 
     const scaleX = (denom) => {
       const v = Math.log10(Math.max(100, denom));
@@ -171,33 +178,61 @@
     yTitle.textContent = "最高当せん金額（対数スケール）";
     svg.appendChild(yTitle);
 
-    // ゾーン注釈（左上：高効率コツコツ／右上：一攫千金億ゾーン）
-    const zoneHigh = document.createElementNS(ns, "text");
-    zoneHigh.setAttribute("x", pad.left + plotW - 10);
-    zoneHigh.setAttribute("y", pad.top + 18);
-    zoneHigh.setAttribute("text-anchor", "end");
-    zoneHigh.setAttribute("fill", "#B5892E");
-    zoneHigh.setAttribute("font-size", "10.5");
-    zoneHigh.setAttribute("font-weight", "700");
-    zoneHigh.textContent = "▲ 超高額・一攫千金ゾーン（数億〜12億円）";
-    svg.appendChild(zoneHigh);
+    // ガイド注釈（空き象限の左上・右下に配置して完全分離）
+    const zoneTopLeft = document.createElementNS(ns, "text");
+    zoneTopLeft.setAttribute("x", pad.left + 12);
+    zoneTopLeft.setAttribute("y", pad.top + 18);
+    zoneTopLeft.setAttribute("text-anchor", "start");
+    zoneTopLeft.setAttribute("fill", "#8A6D2F");
+    zoneTopLeft.setAttribute("font-size", "10.2");
+    zoneTopLeft.setAttribute("font-weight", "700");
+    zoneTopLeft.textContent = "↖ 左上ほど高賞金×高確率（実際は右斜め上に分布）";
+    svg.appendChild(zoneTopLeft);
 
-    const zoneEasy = document.createElementNS(ns, "text");
-    zoneEasy.setAttribute("x", pad.left + 10);
-    zoneEasy.setAttribute("y", pad.top + plotH - 12);
-    zoneEasy.setAttribute("text-anchor", "start");
-    zoneEasy.setAttribute("fill", "#1E6F5C");
-    zoneEasy.setAttribute("font-size", "10.5");
-    zoneEasy.setAttribute("font-weight", "700");
-    zoneEasy.textContent = "◀ 高確率・コツコツゾーン";
-    svg.appendChild(zoneEasy);
+    const zoneBottomRight = document.createElementNS(ns, "text");
+    zoneBottomRight.setAttribute("x", pad.left + plotW - 10);
+    zoneBottomRight.setAttribute("y", pad.top + plotH - 12);
+    zoneBottomRight.setAttribute("text-anchor", "end");
+    zoneBottomRight.setAttribute("fill", "#1E6F5C");
+    zoneBottomRight.setAttribute("font-size", "10.2");
+    zoneBottomRight.setAttribute("font-weight", "700");
+    zoneBottomRight.textContent = "ドット・名称クリックで全等級データを開く →";
+    svg.appendChild(zoneBottomRight);
 
-    // プロット点とラベル
+    const leaderGroup = document.createElementNS(ns, "g");
+    const pointsGroup = document.createElementNS(ns, "g");
+    const labelsGroup = document.createElementNS(ns, "g");
+    svg.appendChild(leaderGroup);
+    svg.appendChild(pointsGroup);
+    svg.appendChild(labelsGroup);
+
+    const coordOverrides = {
+      "summer-premium": { xOff: -3, yOff: -3 },
+      "loto7": { xOff: 4, yOff: 3 },
+      "nenmatsu-mini": { xOff: -3, yOff: -2 },
+      "quickone": { xOff: 3, yOff: 2 }
+    };
+
     items.forEach((item) => {
-      const cx = scaleX(item.firstProbDenom);
-      const cy = scaleY(item.maxPrize);
+      const ov = coordOverrides[item.id] || { xOff: 0, yOff: 0 };
+      const cx = scaleX(item.firstProbDenom) + ov.xOff;
+      const cy = scaleY(item.maxPrize) + ov.yOff;
       const color = CAT_COLORS[item.category] || "#162133";
-      const cfg = LABEL_OFFSETS[item.id] || { dx: 9, dy: 4, anchor: "start", short: item.name };
+      const cfg = LABEL_LAYOUT[item.id] || { lx: cx + 14, ly: cy + 4, anchor: "start", short: item.name, leader: false };
+
+      // 引き出し線（細いニュートラル線）
+      if (cfg.leader) {
+        const line = document.createElementNS(ns, "line");
+        const endX = cfg.anchor === "end" ? cfg.lx + 4 : cfg.lx - 4;
+        const endY = cfg.ly - 3.5;
+        line.setAttribute("x1", cx);
+        line.setAttribute("y1", cy);
+        line.setAttribute("x2", endX);
+        line.setAttribute("y2", endY);
+        line.setAttribute("stroke", "#C5B99E");
+        line.setAttribute("stroke-width", "1");
+        leaderGroup.appendChild(line);
+      }
 
       const g = document.createElementNS(ns, "g");
       g.setAttribute("class", "scatter-point");
@@ -209,7 +244,7 @@
       const halo = document.createElementNS(ns, "circle");
       halo.setAttribute("cx", cx);
       halo.setAttribute("cy", cy);
-      halo.setAttribute("r", item.maxPrize >= 1000000000 ? "11" : "8.5");
+      halo.setAttribute("r", item.maxPrize >= 1000000000 ? "10" : "7.5");
       halo.setAttribute("fill", color);
       halo.setAttribute("fill-opacity", "0.16");
       g.appendChild(halo);
@@ -218,22 +253,27 @@
       const dot = document.createElementNS(ns, "circle");
       dot.setAttribute("cx", cx);
       dot.setAttribute("cy", cy);
-      dot.setAttribute("r", item.maxPrize >= 1000000000 ? "6.5" : "5.2");
+      dot.setAttribute("r", item.maxPrize >= 1000000000 ? "5.8" : "4.6");
       dot.setAttribute("fill", color);
       dot.setAttribute("stroke", "#FFFFFF");
-      dot.setAttribute("stroke-width", "1.6");
+      dot.setAttribute("stroke-width", "1.5");
       g.appendChild(dot);
 
-      // ラベル
+      // ラベル（白縁取り付きでグリッド線上でも高可読性）
       const label = document.createElementNS(ns, "text");
-      label.setAttribute("x", cx + cfg.dx);
-      label.setAttribute("y", cy + cfg.dy);
+      label.setAttribute("x", cfg.lx);
+      label.setAttribute("y", cfg.ly);
       label.setAttribute("text-anchor", cfg.anchor);
       label.setAttribute("fill", "#1B2538");
-      label.setAttribute("font-size", "10.5");
+      label.setAttribute("font-size", "10.4");
       label.setAttribute("font-weight", "600");
+      label.setAttribute("paint-order", "stroke");
+      label.setAttribute("stroke", "#FFFFFF");
+      label.setAttribute("stroke-width", "3.2");
+      label.setAttribute("stroke-linejoin", "round");
+      label.setAttribute("style", "cursor:pointer;");
       label.textContent = cfg.short;
-      g.appendChild(label);
+      labelsGroup.appendChild(label);
 
       const showTip = () => {
         if (!tooltip) return;
@@ -261,11 +301,13 @@
         if (tooltip) tooltip.classList.remove("is-visible");
       };
 
-      g.addEventListener("mouseenter", showTip);
+      [g, label].forEach((el) => {
+        el.addEventListener("mouseenter", showTip);
+        el.addEventListener("mouseleave", hideTip);
+        el.addEventListener("click", () => onSelectLottery(item.id));
+      });
       g.addEventListener("focus", showTip);
-      g.addEventListener("mouseleave", hideTip);
       g.addEventListener("blur", hideTip);
-      g.addEventListener("click", () => onSelectLottery(item.id));
       g.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -273,10 +315,9 @@
         }
       });
 
-      svg.appendChild(g);
+      pointsGroup.appendChild(g);
     });
 
-    // 既存SVGを差し替え
     const existing = wrap.querySelector("svg");
     if (existing) existing.remove();
     wrap.insertBefore(svg, tooltip);

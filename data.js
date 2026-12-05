@@ -871,7 +871,7 @@ window.TAKARAKUJI_DATA = (function () {
       firstProbLabel: "1 / 19,683〜1 / 478万",
       firstProbPercent: "0.00002%〜0.0051%",
       anyWinProbLabel: "約 1 / 121（mini BIG）",
-      expectedValue: 100.0,
+      expectedValue: 50.0,
       payoutRate: "50.0%",
       schedule: "サッカー・バスケ開催節ごと",
       carryover: true,
