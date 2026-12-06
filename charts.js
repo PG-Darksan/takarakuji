@@ -186,7 +186,7 @@
     zoneTopLeft.setAttribute("fill", "#8A6D2F");
     zoneTopLeft.setAttribute("font-size", "10.2");
     zoneTopLeft.setAttribute("font-weight", "700");
-    zoneTopLeft.textContent = "↖ 左上ほど高賞金×高確率（実際は右斜め上に分布）";
+    zoneTopLeft.textContent = "↖ 左上ほど高賞金×高確率（実際は右上に分布）";
     svg.appendChild(zoneTopLeft);
 
     const zoneBottomRight = document.createElementNS(ns, "text");

@@ -100,7 +100,7 @@
         won: 0,
         hits: profile.tiers.map(() => 0)
       };
-      renderSimState("上の購入ボタンから枚数を選んで模擬抽せんを実行してください。");
+      renderSimState("上の購入ボタンで枚数を選択");
     }
 
     function renderSimState(message, isJackpot) {
@@ -176,13 +176,13 @@
       let msg = "";
       let jackpot = false;
       if (bestTierIdx === 0) {
-        msg = `🎉 奇跡の【${tiers[0].grade}（${formatYen(tiers[0].prize)}）】に当せん！今回の${batchSize.toLocaleString("ja-JP")}枚で合計 ${formatYen(batchWon)} 獲得！`;
+        msg = `🎉 【${tiers[0].grade}（${formatYen(tiers[0].prize)}）】に当せん。${batchSize.toLocaleString("ja-JP")}枚で合計 ${formatYen(batchWon)} 獲得`;
         jackpot = true;
       } else if (batchHits > 0) {
-        msg = `${batchSize.toLocaleString("ja-JP")}枚（${formatYen(batchSize * simState.profile.price)}）購入 → ${batchHits.toLocaleString("ja-JP")}本当せん！最高は【${tiers[bestTierIdx].grade}】、獲得計 ${formatYen(batchWon)}。`;
+        msg = `${batchSize.toLocaleString("ja-JP")}枚（${formatYen(batchSize * simState.profile.price)}）購入 → ${batchHits.toLocaleString("ja-JP")}本当せん。最高は【${tiers[bestTierIdx].grade}】、獲得計 ${formatYen(batchWon)}`;
         if (tiers[bestTierIdx].prize >= 1000000) jackpot = true;
       } else {
-        msg = `${batchSize.toLocaleString("ja-JP")}枚（${formatYen(batchSize * simState.profile.price)}）購入 → すべてハズレでした。`;
+        msg = `${batchSize.toLocaleString("ja-JP")}枚（${formatYen(batchSize * simState.profile.price)}）購入 → すべてハズレ`;
       }
       renderSimState(msg, jackpot);
     }
@@ -286,7 +286,7 @@
       if (calcAnalogy) {
         const expectedReturn = totalN * lottery.expectedValue;
         calcAnalogy.innerHTML = `
-          <strong>${lottery.name}</strong>（1等確率 ${lottery.firstProbLabel}・最高 ${lottery.maxPrizeLabel}）を毎回 ${perDraw} 枚ずつ ${years} 年間（計 ${totalN.toLocaleString("ja-JP")} 枚・総投資 ${formatYen(totalCost)}）買い続けた場合、1等が1回以上当たる確率は <strong>${formatProbPercent(cumProb)}</strong> です。全等級を含めた理論上の期待払戻総額は約 <strong>${formatYen(expectedReturn)}</strong> となります。
+          <strong>${lottery.name}</strong>（1等確率 ${lottery.firstProbLabel}・最高 ${lottery.maxPrizeLabel}）を毎回 ${perDraw} 枚ずつ ${years} 年間（計 ${totalN.toLocaleString("ja-JP")} 枚・総投資 ${formatYen(totalCost)}）買い続けた場合、1等が1回以上当たる確率は <strong>${formatProbPercent(cumProb)}</strong>。全等級を含む理論上の期待払戻総額は約 <strong>${formatYen(expectedReturn)}</strong>
         `;
       }
     }
@@ -324,13 +324,13 @@
         } else if (quizState.goal === "balance") {
           if (l.maxPrize >= 5000000 && l.maxPrize <= 600000000 && l.firstProbDenom <= 6500000) {
             score += 42;
-            reasons.push("賞金規模と確率のバランスが良好");
+            reasons.push("賞金規模と確率のバランスが良い");
           }
         } else {
           // steady
           if (l.firstProbDenom <= 400000) {
             score += 45;
-            reasons.push(`1等 ${l.firstProbLabel} の高い現実味`);
+            reasons.push(`1等 ${l.firstProbLabel} と現実的な確率`);
           }
           if (l.id === "bingo5" || l.id === "numbers3" || l.id === "quickone" || l.id === "scratch") {
             score += 15;
@@ -346,7 +346,7 @@
         } else {
           if (!l.chooseNumbers) {
             score += 30;
-            reasons.push("知識や予想不要で完全運まかせ");
+            reasons.push("知識も予想も不要で完全に運任せ");
           } else if (l.category === "number") {
             score += 10; // クイックピック対応
           }
@@ -356,7 +356,7 @@
         if (quizState.speed === "instant") {
           if (l.instantResult) {
             score += 45;
-            reasons.push("購入直後にその場で結果が判明");
+            reasons.push("購入直後にその場で結果が分かる");
           } else if (l.id === "numbers3" || l.id === "numbers4") {
             score += 18;
             reasons.push("平日毎日抽せんで待ち時間が短い");
@@ -364,7 +364,7 @@
         } else {
           if (!l.instantResult) {
             score += 25;
-            reasons.push("抽せん日を待つ高揚感が楽しめる");
+            reasons.push("抽せん日を待つ楽しみがある");
           }
         }
 
@@ -387,7 +387,7 @@
               <div class="mono" style="font-size:0.82rem;color:var(--accent-vermilion);font-weight:700;">
                 最高 ${item.lottery.maxPrizeLabel} ／ 1等 ${item.lottery.firstProbLabel}
               </div>
-              <p>${item.reason}。${item.lottery.priceLabel}・${item.lottery.schedule}。</p>
+              <p>${item.reason}／${item.lottery.priceLabel}・${item.lottery.schedule}</p>
               <button type="button" class="btn btn-secondary btn-sm" data-open-lottery="${item.lottery.id}">
                 全等級の詳細を見る →
               </button>

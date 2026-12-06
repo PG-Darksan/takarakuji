@@ -103,7 +103,7 @@
     if (list.length === 0) {
       grid.innerHTML = `
         <div class="empty-state">
-          <p style="margin:0 0 12px;font-weight:600;">条件に一致する宝くじが見つかりませんでした。</p>
+          <p style="margin:0 0 12px;font-weight:600;">条件に一致する宝くじがありません</p>
           <button type="button" class="btn btn-secondary btn-sm" id="reset-catalog-filter-btn">条件をリセット</button>
         </div>`;
       const resetBtn = document.getElementById("reset-catalog-filter-btn");
